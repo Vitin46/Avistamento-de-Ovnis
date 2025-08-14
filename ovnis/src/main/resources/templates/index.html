@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dracula">
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+  <meta charset="UTF-8">
+  <title>Registro de OVNIs</title>
+</head>
+<body class="bg-base-200">
+
+<h1 class="text-3xl font-extrabold text-primary p-8 text-center">Registro de OVNIs</h1>
+
+<a href="/ovni/form" class="btn btn-accent mx-auto block w-64 mb-6">Novo Avistamento</a>
+
+<div th:if="${message}" role="alert" class="alert alert-success alert-soft mx-8 mb-6">
+  <span th:text="${message}"></span>
+</div>
+
+<main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-center gap-6 p-8">
+  <div th:each="ovni : ${ovnis}" class="card card-bordered bg-base-100 shadow-lg hover:shadow-2xl transition-all duration-300 w-96">
+
+    <div class="badge badge-accent m-4 text-lg font-medium" th:text="${ovni.quantity + ' avistamento(s)'}"></div>
+
+    <div class="card-body text-center">
+      <p><strong>Forma:</strong> <span th:text="${ovni.shape}">Disc</span></p>
+      <p><strong>Localização:</strong> <span th:text="${ovni.location}">Endereço</span></p>
+      <p><strong>Data/Hora:</strong> <span th:text="${#temporals.format(ovni.dT, 'dd/MM/yyyy HH:mm')}"></span></p>
+      <p><strong>Cor:</strong> <span th:text="${ovni.color}">Prata</span></p>
+    </div>
+
+    <div class="card-actions justify-end m-4">
+      <form th:action="@{/ovni/{id}/delete(id=${ovni.id})}" method="post">
+        <button type="submit" class="btn btn-error btn-outline">Excluir</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

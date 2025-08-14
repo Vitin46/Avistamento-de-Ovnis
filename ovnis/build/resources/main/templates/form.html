@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dracula">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <meta charset="UTF-8">
+    <title>Novo Avistamento de OVNI</title>
+</head>
+<body class="bg-base-200">
+
+<h1 class="text-3xl font-extrabold text-primary p-8 text-center">Novo Avistamento de OVNI</h1>
+
+<main class="grid place-items-center gap-6 p-8">
+    <form class="w-full max-w-lg bg-base-100 p-6 rounded-xl shadow-lg" method="post" action="/ovni/form">
+
+        <fieldset class="mb-6">
+            <legend class="text-lg font-semibold text-primary">Forma</legend>
+            <select name="shape" class="select select-primary w-full rounded-md" required>
+                <option value="">Selecione</option>
+                <option value="DISC">Disco</option>
+                <option value="SPHERE">Esfera</option>
+                <option value="TRIANGLE">Triângulo</option>
+                <option value="OTHER">Outro</option>
+            </select>
+        </fieldset>
+
+        <fieldset class="mb-6">
+            <legend class="text-lg font-semibold text-primary">Localização</legend>
+            <input name="location" type="text" class="input input-primary w-full rounded-md" placeholder="Endereço do avistamento" required />
+        </fieldset>
+
+        <fieldset class="mb-6">
+            <legend class="text-lg font-semibold text-primary">Data e Hora do Avistamento</legend>
+            <input name="dT" type="datetime-local" class="input input-primary w-full rounded-md" required />
+        </fieldset>
+
+        <fieldset class="mb-6">
+            <legend class="text-lg font-semibold text-primary">Cor</legend>
+            <input name="color" type="text" class="input input-primary w-full rounded-md" placeholder="Cor observada" required />
+        </fieldset>
+
+        <fieldset class="mb-6">
+            <legend class="text-lg font-semibold text-primary">Quantidade</legend>
+            <input name="quantity" type="number" min="1" class="input input-primary w-full rounded-md" placeholder="Número de avistamentos" required />
+        </fieldset>
+
+        <div class="flex justify-between items-center mt-6">
+            <a href="/ovni" class="btn btn-neutral text-white hover:bg-neutral-600 px-6 py-3 rounded-md">Cancelar</a>
+            <button type="submit" class="btn btn-accent text-white hover:bg-accent-600 px-6 py-3 rounded-md">Salvar</button>
+        </div>
+
+    </form>
+</main>
+
+</body>
+</html>

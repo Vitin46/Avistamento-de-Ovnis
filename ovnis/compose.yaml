@@ -1,0 +1,10 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: Ovnis
+    environment:
+      - 'POSTGRES_DB=Avistamentos'
+      - 'POSTGRES_PASSWORD=ovni'
+      - 'POSTGRES_USER=ovni'
+    ports:
+      - '5432:5432'
